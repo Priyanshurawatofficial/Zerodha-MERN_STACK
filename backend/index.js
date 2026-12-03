@@ -43,16 +43,8 @@ app.listen(PORT, () => {
         .catch((e) => {
             console.log("Error is --", e);
         });
-});app.listen(local_port,()=>{
-    console.log("server: 3000 started");
-    mongoose.connect(mongo_url)
-    .then(
-        console.log("Db connected successfully")
-    )
-    .catch((e)=>{
-      console.log("Error is --",e);
-    })
-})
+});
+
 
 app.get("/",(req,res)=>{
     console.log("New window opened");
