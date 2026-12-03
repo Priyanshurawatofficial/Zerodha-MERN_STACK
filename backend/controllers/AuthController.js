@@ -19,8 +19,9 @@ module.exports.SignUp=async (req , res , next)=>{
         const token = createSecretToken(user._id);
      
         res.cookie("token", token, {
-      withCredentials: true,
-      httpOnly: false,
+      httpOnly: true,
+  sameSite: "none",
+  secure: true
     });
 
 
@@ -54,8 +55,9 @@ module.exports.Login=async(req,res,next)=>{
      }
     const token=createSecretToken(user._id);
       res.cookie("token", token, {
-       withCredentials: true,
-       httpOnly: false,
+       httpOnly: true,
+       sameSite: "none",
+       secure: true
      });
       res.status(201).json({ message: "User logged in successfully", success: true });
      next()
@@ -82,8 +84,9 @@ module.exports.userVerification = (req, res) => {
     } else {
       const user = await User.findById(data.id)
       console.log(data)
-      if (user) return res.json({ status: true, user: user.username })
-      else return res.json({ status: false })
+      console.log(user)
+      if (user) return res.json({ status: true, user: user.username,user_id:user._id })
+      else return res.json({ status: false });
     }
   })
 }

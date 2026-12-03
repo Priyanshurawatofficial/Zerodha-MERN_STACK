@@ -19,7 +19,7 @@ const Menu = () => {
 
    const [username,setUsername]=useState("");
     useEffect(()=>{
-      axios.get("http://localhost:3000/verification", { withCredentials: true })
+      axios.get("https://zerodha-mern-stack.onrender.com/verification", { withCredentials: true })
        .then((res)=>{
         if(res.data.status)
         {
@@ -39,7 +39,7 @@ const Menu = () => {
   return (
   
   <div className="menu-container">
-      <img src="logo.svg" style={{ width: "50px" }} />
+      <img src="/media/images/kite-logo.svg" style={{ width: "50px" }} />
       <div className="menus">
         <ul>
           <li>
@@ -95,7 +95,7 @@ const Menu = () => {
                   padding: '8px 0',
                 }}
                 onClick={async () => {
-                  await axios.post("http://localhost:3000/logout", {}, { withCredentials: true });
+                  await axios.post("https://zerodha-mern-stack.onrender.com/logout", {}, { withCredentials: true });
                   window.location.href = '/';
                 }}
               >
